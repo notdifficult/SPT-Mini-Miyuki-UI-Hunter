@@ -4,7 +4,7 @@
 <div>
    <h1>
        <p>
-            <img src="https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/image/LOGO.png" align="left" "> 
+            <img src="https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/LOGO.png" align="left" "> 
           <br><br>
             <img alt="" src="https://img.shields.io/github/v/release/notdifficult/SPT-Mini-Miyuki-UI-Hunter?style=flat-square&logo=github&labelColor=40405f&color=66ccff" />
             <img alt="" src="https://img.shields.io/github/downloads/notdifficult/SPT-Mini-Miyuki-UI-Hunter/total?style=flat-square&logo=github&labelColor=40405f&color=66ccff" />
