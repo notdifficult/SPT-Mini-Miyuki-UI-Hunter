@@ -3,13 +3,13 @@
 
 ## Character info
 
-![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/image/LOGO.png)
+![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/LOGO.png)
 
 `This character appears in one of the chapters of the SPT-Miyuki-props-dealer mod.`
 
 ## What This Mod Does?
 
-![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/image/MMUH-LOGO-2.png)
+![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/MMUH-LOGO-2.png)
 
 > 1 - This mod adds the option to disable the “Download Profile” button, which is added by FIKA. This will help clear the bottom bar for other mods.
 
