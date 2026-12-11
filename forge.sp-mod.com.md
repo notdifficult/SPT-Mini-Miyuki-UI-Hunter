@@ -47,14 +47,14 @@
         Hide Character Button
         Hide Merchants Button
         Hide Flea Market Button
-        Hide Handbook Button          (add v 1.0.2)
+        Hide Handbook Button          
         Hide Edit Build Button
         Hide Chat Button
         Hide Settings Button
         -------------------------------------------
         > Other Settings
         -------------------------------------------
-        Hide Bottom Panel Background (test)
+        Hide Bottom Panel Background
         Hide Toggle Game Mode Glow
         Hide Upper Part Alpha Label
         -------------------------------------------
@@ -64,7 +64,7 @@
         Hide Icons Panel
         Hide Main Caption
         Hide Sub Caption
-        Hide Location Template (test)
+        Hide Location Template         (test)
         -------------------------------------------
         > Addons M.M.U.H.
         -------------------------------------------
