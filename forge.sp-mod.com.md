@@ -72,7 +72,10 @@
         -------------------------------------------
          > Mod Settings
         -------------------------------------------
-        Hide Download Profile Button (FIKA ONLY)
+        Hide Download Profile Button   (FIKA ONLY)
+        Hide Group Menu Border         (FIKA ONLY)
+        Hide Pve Main Text             (FIKA ONLY)
+        Hide Fika Description          (FIKA ONLY)
         -------------------------------------------
 
 ## Installation
