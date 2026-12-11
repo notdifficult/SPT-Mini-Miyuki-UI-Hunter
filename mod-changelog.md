@@ -35,7 +35,7 @@ Other:
 - Checks have been added that should prevent game crashes in rare cases.
 
 New in Log Spam Suppressor:  
-- Add hide error` "RainCondensator", `
+- Add hide error` "RainCondensator"`
 
 `This is all in test mode; if any problems or errors arise, please let me know.`
 
