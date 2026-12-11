@@ -66,6 +66,14 @@
         Hide Sub Caption
         Hide Location Template         (test)
         -------------------------------------------
+        > Matchmaker Loading settings
+        -------------------------------------------
+        Hide Loading Logo
+        Hide Loading Banner Panel
+        Hide Loading Location Name Panel
+        Hide Loading Loader
+        Hide Loading Captions Holder
+        -------------------------------------------
         > Addons M.M.U.H.
         -------------------------------------------
         Log Spam Suppressor
