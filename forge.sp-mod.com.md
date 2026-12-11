@@ -18,14 +18,44 @@
 
 ## What This Mod Does?
 
-![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/MMUH-LOGO-2.png)
+![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/MMUH-LOGO-3.png)
 
-> 1 - This mod adds the option to disable the “Download Profile” button, which is added by FIKA. This will help clear the bottom bar for other mods.
+> This mod allows you to hide the menu buttons and the background at the bottom of the screen.
 
-> 2 - As an added bonus, there’s a spam‑catching function that uses logs; personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
+> This includes the button added by FIKA for downloading the profile.
 
-` that's all at the moment, maybe I'll add more functions later, how do you like the idea of disabling all the buttons at the bottom if desired?)) `
+> As an added bonus, there’s a spam‑catching function that uses logs personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
 
+---
+
+> A complete list of functions, each of which can be turned on and off.
+
+        -------------------------------------------
+        > EFT UI
+        -------------------------------------------
+        Hide Main Menu Button
+        Hide Hideout Button
+        Hide Character Button
+        Hide Merchants Button
+        Hide Flea Market Button
+        Hide Edit Build Button
+        Hide Chat Button
+        Hide Settings Button
+        -------------------------------------------
+        > EFT UI Other
+        -------------------------------------------
+        Hide Bottom Panel Background
+        Hide Toggle Game Mode Glow
+        Hide Upper Part Alpha Label
+        -------------------------------------------
+        > Addons M.M.U.H.
+        -------------------------------------------
+        Log Spam Suppressor
+        -------------------------------------------
+         > MODS
+        -------------------------------------------
+        Hide Download Profile Button (FIKA ONLY)
+        -------------------------------------------
 
 ## Installation
 ![Installation](https://i.imgur.com/afNPjAw.gif)
