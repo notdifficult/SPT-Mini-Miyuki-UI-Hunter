@@ -18,18 +18,25 @@
 
 ## What This Mod Does?
 
-![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/MMUH-LOGO-3.png)
+---
 
-> This mod allows you to hide the menu buttons and the background at the bottom of the screen.
-
-> This includes the button added by FIKA for downloading the profile.
-
-> As an added bonus, there’s a spam‑catching function that uses logs personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
+- This mod allows you to hide the menu buttons and the background at the bottom of the screen.
+- 
+- This includes the button added by FIKA for downloading the profile.
+- 
+- As an added bonus, there’s a spam‑catching function that uses logs personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
 
 ---
 
-> A complete list of functions, each of which can be turned on and off.
+![prev](https://raw.githubusercontent.com/notdifficult/SPT-Mini-Miyuki-UI-Hunter/main/Image/MMUH-LOGO-3.png)
 
+## Functions List
+
+---
+
+### A complete list of functions, each of which can be turned on and off.
+
+---
         -------------------------------------------
         > EFT UI
         -------------------------------------------
@@ -68,15 +75,12 @@
    ```
 
 ## important!
-
-Please note that this mod was created specifically for FIKA players.
+I was inspired by the HandbookDisabler mod; I wanted to create something similar, but with the ability to turn buttons on and off on the fly, as well as additional features like disabling the background.
 
 I made this mod for myself, so the function related to logs might be useless for you. In my case, the freezes disappeared; if it helps you too, let other people know in the comments.
 
-The log‑consuming function can be disabled, but it’s enabled by default.
+The log Suppressor function can be disabled, but it’s enabled by default.
 
-The function of hiding the profile save button may be useful to you; the mod simply makes it inactive, so this should not cause any errors or bugs. If you need to restore the button, press F12, enable it there, and restart the game — it will appear.
-
-Later, I’m thinking of adding the ability to hide other buttons as well; maybe it will be useful to someone, and then the mod will be useful not only for FIKA players.
+The function of hiding button may be useful to you; the mod simply makes it inactive, so this should not cause any errors or bugs. If you need to restore the button, press F12, enable it there
 
 Also, this is just a client mod that doesn’t affect your saves in any way, so it’s safe to use.
