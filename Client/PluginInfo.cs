@@ -7,7 +7,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter
     {
         public const string Name = "SPT-Mini-Miyuki-UI-Hunter";
         public const string PluginID = "SPT-Mini-Miyuki-UI-Hunter";
-        public const string PluginVersion = "1.0.1";
+        public const string PluginVersion = "1.0.2";
     }
 }
 //====================================================================================================================//

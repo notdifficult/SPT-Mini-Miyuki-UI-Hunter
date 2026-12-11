@@ -6,7 +6,7 @@ using SPT.Reflection.Patching;
 using System.Reflection;
 using BepInEx.Logging;
 using EFT.UI;
-//using System.Collections.Generic;
+using UnityEngine.UI;
 using UnityEngine;
 //====================================================================================================================//
 namespace NoTDifficult.MiniMiyukiUIHunter.Patches
@@ -15,7 +15,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
     {
         private new static readonly ManualLogSource Logger = CreateLoggerSource(nameof(PatchDisableBottomPanelBackground));
         
-        private static GameObject _background;                                                                          // Кэш фона, захваченный при Awake меню
+        private static Image _background; //private static GameObject _background;                                                                          // Кэш фона, захваченный при Awake меню
 
         protected override MethodBase GetTargetMethod()
         {
@@ -29,15 +29,15 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
         private static void Apply()
         {
             if (_background == null)
+            {
                 _background = FindBottomPanelBackground();
+                if (_background == null) return;
+            }
 
-            if (_background != null)
-                _background.SetActive(!Plugin.DisableBottomPanelBackground.Value);
-            else
-                Logger.LogWarning("BottomPanel Background not found");
+            _background.enabled = !Plugin.DisableBottomPanelBackground.Value;
         }
 //====================================================================================================================//// GameObject. Find не видит неактивные объекты, поэтому ищем от живого корня с включением выключенных
-        private static GameObject FindBottomPanelBackground()
+        private static Image FindBottomPanelBackground()
         {
             var root = GameObject.Find("/Preloader UI/Preloader UI");
             if (root == null)
@@ -50,11 +50,17 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
                 if (t.name == "BottomPanel")
                 {
                     var bg = t.Find("Background");
-                    if (bg != null)
-                        return bg.gameObject;
+                    if (bg == null)
+                    {
+                        Logger.LogWarning("BottomPanel found, but no Background child");
+                        return null;
+                    }
 
-                    Logger.LogWarning("BottomPanel found, but no Background child");
-                    return null;
+                    var image = bg.GetComponent<Image>();
+                    if (image == null)
+                        Logger.LogWarning("Background found, but no Image component on it");
+
+                    return image;
                 }
 
             Logger.LogWarning("BottomPanel not found");
