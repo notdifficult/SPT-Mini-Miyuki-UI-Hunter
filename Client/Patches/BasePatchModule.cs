@@ -14,7 +14,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
             throw new NotImplementedException();
         }
 //====================================================================================================================//
-        public static ManualLogSource CreateLoggerSource(string sourceName)
+protected static ManualLogSource CreateLoggerSource(string sourceName)
         {
             return LoggerInstance.CreateLogSource($"{PluginInfo.Name}.{sourceName}");
         }

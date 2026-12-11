@@ -16,6 +16,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
     {
         private static ManualLogSource _log;
         private static readonly HashSet<string> _shown = new HashSet<string>();
+        private static bool _enabled = true;
 
         // Один паттерн = одна строка. Логика once: первое совпадение ПРОПУСКАЕТСЯ в консоль (вы его видите), все последующие — глушатся до перезапуска игры. Добавляйте сюда узнаваемые куски: имя класса из стека или фразу из ошибки.
         private static readonly string[] Patterns =
@@ -29,6 +30,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
             "Head_BOSS_Birdeye_hair",                                                                                   // Материалы: все 8 строк содержат имя материала — один паттерн глушит весь их набор
             "CameraLightSwitcher",                                                                                      // NullReference в CameraLightSwitcher (ловится по стек-трейсу)
             "RenderTexture.Create failed",                                                                              // RenderTexture нулевого размера
+            "RainCondensator",                                                                                          // мод на снег Ошибка сыплется из RainController.Update() — то есть каждый кадр. Внутри мод ищет объект-«конденсатор» (RainCondensator), а тот в какой-то момент уничтожен или ещё не создан
             "BeltSlot"                                                                                                  // мод с UI-ошибкой
         };
 //====================================================================================================================//
@@ -70,35 +72,28 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
             }
             catch (Exception e)
             {
-                _log.LogWarning(
-                    $"LogSpamSuppressor: не удалось пропатчить {target.DeclaringType?.Name}.{target.Name}: {e.Message}");
+                _log.LogWarning($"LogSpamSuppressor: не удалось пропатчить {target.DeclaringType?.Name}.{target.Name}: {e.Message}");
             }
         }
 //====================================================================================================================//
-        private static HarmonyMethod Prefix(string name) =>
-            new HarmonyMethod(typeof(LogSpamSuppressor).GetMethod(name,
-                BindingFlags.NonPublic | BindingFlags.Static));
+        private static HarmonyMethod Prefix(string name) => new HarmonyMethod(typeof(LogSpamSuppressor).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static));
 //====================================================================================================================//       
-        private static bool _enabled = true;
-//====================================================================================================================//
         public static void SetEnabled(bool value)
         {
             _enabled = value;
-            if (!value) _shown.Clear(); // выключили → сбросили память once,
-            // чтобы при включении всё снова показалось по разу
-            _log?.LogInfo($"LogSpamSuppressor: {(value ? "ВКЛЮЧЁН" : "ВЫКЛЮЧЕН")}");
+            if (!value) _shown.Clear();                                                                                 // выключили → сбросили память once,
+            _log?.LogInfo($"LogSpamSuppressor: {(value ? "ВКЛЮЧЁН" : "ВЫКЛЮЧЕН")}");                                    // чтобы при включении всё снова показалось по разу
         }
 //====================================================================================================================//// ===== Ядро фильтра =====
         private static bool Sup(string text)
         {
-            if (!_enabled) return false; // выключен → всё проходит насквозь
+            if (!_enabled) return false;                                                                                // выключен → всё проходит насквозь
             if (string.IsNullOrEmpty(text)) return false;
             foreach (string p in Patterns)
             {
                 if (text.IndexOf(p, StringComparison.Ordinal) >= 0)
-                    return !_shown.Add(p); // первый раз → показать, дальше → глушить
+                    return !_shown.Add(p);                                                                              // первый раз → показать, дальше → глушить
             }
-
             return false;
         }
 //====================================================================================================================// __args — встроенная переменная Harmony: все аргументы оригинального вызова одним массивом. Имена и число параметров больше не важны.
