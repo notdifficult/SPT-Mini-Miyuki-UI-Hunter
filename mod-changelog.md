@@ -1,3 +1,23 @@
+[SPT 4.1.6] Plugin version `1.0.2` 
+
+---
+
+New script functions:
+- add Patch: Disable Handbook Button
+- add Patch: Hide Matchmaker Elements
+
+New configuration Disable\Enable:
+- add button: Disable Handbook Button
+- add button: Disable Location Description
+- add button: Disable Icons Panel
+- add button: Disable Main Caption
+- add button: Disable Sub Caption
+- add button: Disable Location Template (test)
+
+Other:  
+- Rename all configuration
+---
+
 [SPT 4.1.6] Plugin version `1.0.1` 
 
 ---
@@ -11,7 +31,7 @@ New script functions:
 - add Patch: Disable Edit Build Button
 - add Patch: Disable Chat Button
 - add Patch: Disable Settings Button
-- add Patch: Disable Bottom Panel Background
+- add Patch: Disable Bottom Panel Background (test)
 - add Patch: Disable Toggle Game Mode Glow
 - add Patch: Disable Upper Part Alpha Label
   
@@ -24,7 +44,7 @@ New configuration Disable\Enable:
 - add button: Disable Edit Build Button
 - add button: Disable Chat Button
 - add button: Disable Settings Button
-- add button: Disable Bottom Panel Background
+- add button: Disable Bottom Panel Background (test)
 - add button: Disable Toggle Game Mode Glow
 - add button: Disable Upper Part Alpha Label
 
