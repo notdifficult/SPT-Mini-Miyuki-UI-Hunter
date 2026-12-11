@@ -22,6 +22,8 @@
 
 - This mod allows you to hide the menu buttons and the background at the bottom of the screen.
 - 
+- V1.0.2 add Other Settings and Matchmaker settings (hide info and img)
+-
 - This includes the button added by FIKA for downloading the profile.
 - 
 - As an added bonus, there’s a spam‑catching function that uses logs personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
@@ -38,28 +40,37 @@
 
 ---
         -------------------------------------------
-        > EFT UI
+        > Settings
         -------------------------------------------
         Hide Main Menu Button
         Hide Hideout Button
         Hide Character Button
         Hide Merchants Button
         Hide Flea Market Button
+        Hide Handbook Button          (add v 1.0.2)
         Hide Edit Build Button
         Hide Chat Button
         Hide Settings Button
         -------------------------------------------
-        > EFT UI Other
+        > Other Settings
         -------------------------------------------
-        Hide Bottom Panel Background
+        Hide Bottom Panel Background (test)
         Hide Toggle Game Mode Glow
         Hide Upper Part Alpha Label
+        -------------------------------------------
+        > Matchmaker settings
+        -------------------------------------------
+        Hide Location Description
+        Hide Icons Panel
+        Hide Main Caption
+        Hide Sub Caption
+        Hide Location Template (test)
         -------------------------------------------
         > Addons M.M.U.H.
         -------------------------------------------
         Log Spam Suppressor
         -------------------------------------------
-         > MODS
+         > Mod Settings
         -------------------------------------------
         Hide Download Profile Button (FIKA ONLY)
         -------------------------------------------
