@@ -2,7 +2,13 @@
 
 ---
 
-add ` "RainCondensator", `
+- Add hide error` "RainCondensator", `
+- Minor code fixes
+- A check for the presence of FIKA has been added (now, in theory, everyone can use the plugin).
+- Now you can turn the buttons on and off on the fly without restarting.
+- Checks have been added that should prevent game crashes in rare cases.
+
+`This is all in test mode; if any problems or errors arise, please let me know.`
 
 ---
 
