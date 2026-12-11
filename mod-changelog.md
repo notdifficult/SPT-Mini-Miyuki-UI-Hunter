@@ -1,3 +1,12 @@
+[SPT 4.1.6] Plugin version `1.0.1` 
+
+---
+
+add ` "RainCondensator", `
+
+---
+
+
 [SPT 4.1.6] Plugin version `1.0.0` 
 
 ---
