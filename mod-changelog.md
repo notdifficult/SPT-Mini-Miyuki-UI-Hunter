@@ -2,11 +2,40 @@
 
 ---
 
-- Add hide error` "RainCondensator", `
+New script functions:
+- add Patch: Disable MainMenu Button
+- add Patch: Disable Hideout Button
+- add Patch: Disable Character Button
+- add Patch: Disable Flea Market Button
+- add Patch: Disable Merchants Button
+- add Patch: Disable Edit Build Button
+- add Patch: Disable Chat Button
+- add Patch: Disable Settings Button
+- add Patch: Disable Bottom Panel Background
+- add Patch: Disable Toggle Game Mode Glow
+- add Patch: Disable Upper Part Alpha Label
+  
+New configuration Disable\Enable:
+- add button: Disable MainMenu Button
+- add button: Disable Hideout Button
+- add button: Disable Character Button
+- add button: Disable Flea Market Button
+- add button: Disable Merchants Button
+- add button: Disable Edit Build Button
+- add button: Disable Chat Button
+- add button: Disable Settings Button
+- add button: Disable Bottom Panel Background
+- add button: Disable Toggle Game Mode Glow
+- add button: Disable Upper Part Alpha Label
+
+Other:  
 - Minor code fixes
 - A check for the presence of FIKA has been added (now, in theory, everyone can use the plugin).
 - Now you can turn the buttons on and off on the fly without restarting.
 - Checks have been added that should prevent game crashes in rare cases.
+
+New in Log Spam Suppressor:  
+- Add hide error` "RainCondensator", `
 
 `This is all in test mode; if any problems or errors arise, please let me know.`
 
