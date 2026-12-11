@@ -6,6 +6,7 @@ New script functions:
 - add Patch: Disable Handbook Button
 - add Patch: Hide Matchmaker Elements
 - add Patch: Disable Fika Group Border (FIKA ONLY)
+- add Patch: Disable Raid Loading Elements
 
 New configuration Disable\Enable:
 - add button: Disable Handbook Button
@@ -17,6 +18,11 @@ New configuration Disable\Enable:
 - add button: Disable Group Menu Border (FIKA ONLY)
 - add button: Disable Pve Main Text (FIKA ONLY)
 - add button: Disable Fika Description (FIKA ONLY)
+- add button: Disable Loading Logo
+- add button: Disable Loading Banner Panel
+- add button: Disable Loading Location Name Panel
+- add button: Disable Loading Loader
+- add button: Disable Loading Captions Holder
 
 Other:  
 - Rename all configuration
