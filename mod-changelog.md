@@ -5,6 +5,7 @@
 New script functions:
 - add Patch: Disable Handbook Button
 - add Patch: Hide Matchmaker Elements
+- add Patch: Disable Fika Group Border (FIKA ONLY)
 
 New configuration Disable\Enable:
 - add button: Disable Handbook Button
@@ -13,9 +14,13 @@ New configuration Disable\Enable:
 - add button: Disable Main Caption
 - add button: Disable Sub Caption
 - add button: Disable Location Template (test)
+- add button: Disable Group Menu Border (FIKA ONLY)
+- add button: Disable Pve Main Text (FIKA ONLY)
+- add button: Disable Fika Description (FIKA ONLY)
 
 Other:  
 - Rename all configuration
+- Fix hide Background (change metod)
 ---
 
 [SPT 4.1.6] Plugin version `1.0.1` 
