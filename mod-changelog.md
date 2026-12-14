@@ -1,3 +1,30 @@
+[SPT 4.1.6] Plugin version `1.0.3` 
+
+---
+
+New script functions:
+- add Patch: Disable Notifier
+- add Patch: Hide Quick Use Panel
+- add Patch: Hide Stash Panel Elements
+
+New configuration Disable\Enable:
+- add button: Disable Notifier
+- add button: Disable Quick Use Panel
+- add button: Disable Quick Use Header 
+- add button: Disable Fast Access Slots
+- add button: Disable Numerical Slots
+- add button: Disable Stash Top Panel
+- add button: Disable Stash Border
+- add button: Disable StashFilterPanel
+- add button: Disable Stash Bottom Left Panel
+- add button: Disable Stash Money Count
+
+Other:  
+- Rename all configuration
+- fix hide Location Template (test mod)
+  
+---
+
 [SPT 4.1.6] Plugin version `1.0.2` 
 
 ---
@@ -27,6 +54,7 @@ New configuration Disable\Enable:
 Other:  
 - Rename all configuration
 - Fix hide Background (change metod)
+  
 ---
 
 [SPT 4.1.6] Plugin version `1.0.1` 
