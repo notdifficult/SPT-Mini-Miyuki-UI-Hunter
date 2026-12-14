@@ -1,7 +1,7 @@
 ﻿//====================================================================================================================//
 //=================================== By NoT-Difficult! ==============================================================//
 //====================================================================================================================// 
-using System.Collections.Generic;
+//using System.Collections.Generic;
 using BepInEx.Logging;
 using UnityEngine;
 //using EFT.UI;
@@ -12,82 +12,63 @@ using BepInEx.Configuration;
 //====================================================================================================================//
 namespace NoTDifficult.MiniMiyukiUIHunter.Patches
 {
-    internal static class PatchHideStashPanelElements                                                                   // Панель схрона в инвентаре
+    internal static class PatchHideStashPanelElements
     {
         private static readonly ManualLogSource Logger = BepInEx.Logging.Logger.CreateLogSource("StashPanelElements");
 
-        private static Transform _anchor;
-        private static readonly HashSet<string> _missingLogged = new HashSet<string>();
+        private const string RootPath = "/Common UI/Common UI";
+        private static Transform _screen;
         private static float _nextCheck;
 
         public static void Tick()
-        {                                                                                                               // Все галочки выключены — выходим мгновенно, без поиска
+        {
             if (!(Plugin.DisableStashTopPanel.Value ||
                   Plugin.DisableStashBorder.Value ||
                   Plugin.DisableStashFilterPanel.Value ||
-                  Plugin.DisableStashBottomLeftPanel.Value ||
                   Plugin.DisableStashMoneyCount.Value))
                 return;
 
             if (Time.realtimeSinceStartup < _nextCheck) return;
             _nextCheck = Time.realtimeSinceStartup + 0.3f;
 
-                                                                                                                        // Якорь уничтожен (инвентарь закрыт / смена сцены) — ищем заново
-            if (_anchor == null)
+            if (_screen == null)
             {
-                _anchor = FindAnchor();
-                if (_anchor == null)
-                    return;                                                                                             // инвентарь не открыт — тихо ждём
+                var root = GameObject.Find(RootPath);
+                if (root == null) return;
 
-                _missingLogged.Clear();
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "InventoryScreen")
+                    {
+                        _screen = t;
+                        break;
+                    }
+
+                if (_screen == null) return;
             }
 
-            Apply();
+            ApplyActive("Items Panel/Stash Panel/Simple Panel/TopPanel", Plugin.DisableStashTopPanel);
+            ApplyActive("Items Panel/Stash Panel/Simple Panel/Border", Plugin.DisableStashBorder);
+            ApplyActive("Items Panel/Stash Panel/Simple Panel/Filter Panel", Plugin.DisableStashFilterPanel);
+            ApplyActive("Items Panel/Stash Panel/Simple Panel/MoneyCount", Plugin.DisableStashMoneyCount);
         }
-        
-        public static void ApplyNow()
+
+        public static void ApplyNow() 
         {
-            if (_anchor == null)
-                _anchor = FindAnchor();
-
-            if (_anchor != null)
-                Apply();
+            _nextCheck = 0f;
         }
 
-        private static void Apply()
-        {
-            ApplyActive("TopPanel", Plugin.DisableStashTopPanel, "TopPanel");
-            ApplyActive("Border", Plugin.DisableStashBorder, "Border");
-            ApplyActive("Filter Panel", Plugin.DisableStashFilterPanel, "Filter Panel");
-            ApplyActive("BottomLeftPanel", Plugin.DisableStashBottomLeftPanel, "BottomLeftPanel");
-            ApplyActive("MoneyCount", Plugin.DisableStashMoneyCount, "MoneyCount");
-        }
-
-        private static void ApplyActive(string relPath, ConfigEntry<bool> setting, string label)
+        private static void ApplyActive(string relPath, ConfigEntry<bool> setting)
         {
             if (setting == null) return;
 
-            var found = _anchor.Find(relPath);
-            if (found == null)
+            var target = _screen.Find(relPath);
+            if (target == null)
             {
-                if (_missingLogged.Add(relPath))
-                    Logger.LogWarning($"'{relPath}' not found under Stash Panel");
+                Logger.LogWarning($"'{relPath}' not found");
                 return;
             }
 
-            found.gameObject.SetActive(!setting.Value);
-        }
-
-        private static Transform FindAnchor()
-        {
-            var root = GameObject.Find("/Common UI/Common UI");
-            if (root == null) return null;                                                                           // Common UI нет — не спамим лог
-
-            foreach (var t in root.GetComponentsInChildren<Transform>(true))
-                if (t.name == "Stash Panel")
-                    return t;
-
-            return null;                                                                                                // экран ещё не создан — тихо ждём
+            target.gameObject.SetActive(!setting.Value);
         }
     }
 }

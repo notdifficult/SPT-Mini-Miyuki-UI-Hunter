@@ -22,26 +22,23 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
         protected override MethodBase GetTargetMethod()
         {
             Logger.LogInfo("Try To Find Method For Patch");
-            
-            var type = AccessTools.TypeByName("EFT.UI.Matchmaker.MatchmakerLocationSelectionScreen") ?? AccessTools.TypeByName("MatchmakerLocationSelectionScreen"); // Ищем тип экрана выбора локации через рефлексию — без прямой ссылки на него
-
-            if (type != null)
-            {
-                var awake = AccessTools.Method(type, "Awake");
-                if (awake != null)
-                {
-                    Logger.LogInfo($"Target found: {type.FullName}.Awake");
-                    return awake;
-                }
-                
-                var show = AccessTools.Method(type, "Show");                                            // Тип есть, но своего Awake нет — пробуем метод показа экрана
-                if (show != null)
-                {
-                    Logger.LogInfo($"Target found: {type.FullName}.Show (Awake отсутствует)");
-                    return show;
-                }
-            }
-            Logger.LogWarning("Matchmaker screen type not found, falling back to MenuTaskBar.Awake");
+            //var type = AccessTools.TypeByName("EFT.UI.Matchmaker.MatchmakerLocationSelectionScreen") ?? AccessTools.TypeByName("MatchmakerLocationSelectionScreen"); // Ищем тип экрана выбора локации через рефлексию — без прямой ссылки на него
+            //if (type != null)
+            //{
+            //    var awake = AccessTools.Method(type, "Awake");
+            //    if (awake != null)
+            //    {
+            //        Logger.LogInfo($"Target found: {type.FullName}.Awake");
+            //        return awake;
+            //    }
+            //    var show = AccessTools.Method(type, "Show");                                            // Тип есть, но своего Awake нет — пробуем метод показа экрана
+            //    if (show != null)
+            //    {
+            //        Logger.LogInfo($"Target found: {type.FullName}.Show (Awake отсутствует)");
+            //        return show;
+            //    }
+            //}
+            //Logger.LogWarning("Matchmaker screen type not found, falling back to MenuTaskBar.Awake");
             return AccessTools.Method(typeof(MenuTaskBar), nameof(MenuTaskBar.Awake));
         }
 //====================================================================================================================//

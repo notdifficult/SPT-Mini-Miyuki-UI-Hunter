@@ -5,7 +5,7 @@ using BepInEx.Configuration;
 using BepInEx.Logging;
 //using HarmonyLib;
 //using SPT.Reflection.Patching;
-using System.Collections.Generic;
+//using System.Collections.Generic;
 //using System.Reflection;
 using UnityEngine;
 //using EFT.UI;
@@ -14,16 +14,15 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
 {
     internal static class PatchHideQuickUsePanel
     {
-        private static readonly ManualLogSource Logger =
-            BepInEx.Logging.Logger.CreateLogSource("QuickUsePanel");
-
-        private static Transform _anchor;
-        private static readonly HashSet<string> _missingLogged = new HashSet<string>();
+        private static readonly ManualLogSource Logger = BepInEx.Logging.Logger.CreateLogSource("QuickUsePanel");
+        
+        private const string RootPath = "/Common UI/Common UI";
+        private static Transform _screen;
         private static float _nextCheck;
 
         public static void Tick()
         {
-            // Все галочки выключены — выходим мгновенно, без поиска
+            // Все галочки выключены — выходим мгновенно
             if (!(Plugin.DisableQuickUsePanel.Value ||
                   Plugin.DisableQuickUseHeader.Value ||
                   Plugin.DisableFastAccessSlots.Value ||
@@ -33,60 +32,44 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
             if (Time.realtimeSinceStartup < _nextCheck) return;
             _nextCheck = Time.realtimeSinceStartup + 0.3f;
 
-            // Якорь уничтожен (инвентарь закрыт / смена сцены) — ищем заново
-            if (_anchor == null)
+            // Unity-ноль корректно срабатывает после уничтожения экрана
+            if (_screen == null)
             {
-                _anchor = FindAnchor();
-                if (_anchor == null)
-                    return; // инвентарь не открыт — тихо ждём
+                var root = GameObject.Find(RootPath);
+                if (root == null) return; // не в меню/инвентаре — тихо ждём
 
-                _missingLogged.Clear();
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "InventoryScreen")
+                    {
+                        _screen = t;
+                        break;
+                    }
+
+                if (_screen == null) return; // инвентарь не открыт — тихо ждём
             }
-
-            Apply();
+            ApplyActive("Items Panel/Quick Use Panel", Plugin.DisableQuickUsePanel);
+            ApplyActive("Items Panel/Quick Use Panel/Header", Plugin.DisableQuickUseHeader);
+            ApplyActive("Items Panel/Quick Use Panel/Quick Slots/Fast Access Slots", Plugin.DisableFastAccessSlots);
+            ApplyActive("Items Panel/Quick Use Panel/Quick Slots/Numerical Slots", Plugin.DisableNumericalSlots);
         }
+        
         public static void ApplyNow()
         {
-            if (_anchor == null)
-                _anchor = FindAnchor();
-
-            if (_anchor != null)
-                Apply();
+            _nextCheck = 0f;
         }
 
-        private static void Apply()
-        {
-            ApplyActive("Quick Use Panel", Plugin.DisableQuickUsePanel, "Quick Use Panel");
-            ApplyActive("Quick Use Panel/Header", Plugin.DisableQuickUseHeader, "Header");
-            ApplyActive("Quick Use Panel/Fast Access Slots", Plugin.DisableFastAccessSlots, "Fast Access Slots");
-            ApplyActive("Quick Use Panel/Numerical Slots", Plugin.DisableNumericalSlots, "Numerical Slots");
-        }
-
-        private static void ApplyActive(string relPath, ConfigEntry<bool> setting, string label)
+        private static void ApplyActive(string relPath, ConfigEntry<bool> setting)
         {
             if (setting == null) return;
 
-            var found = _anchor.Find(relPath);
-            if (found == null)
+            var target = _screen.Find(relPath);
+            if (target == null)
             {
-                if (_missingLogged.Add(relPath))
-                    Logger.LogWarning($"'{relPath}' not found under InventoryScreen");
+                Logger.LogWarning($"'{relPath}' not found");
                 return;
             }
 
-            found.gameObject.SetActive(!setting.Value);
-        }
-
-        private static Transform FindAnchor()
-        {
-            var root = GameObject.Find("/Common UI/Common UI");
-            if (root == null) return null; // Common UI нет — не спамим лог
-
-            foreach (var t in root.GetComponentsInChildren<Transform>(true))
-                if (t.name == "InventoryScreen")
-                    return t;
-
-            return null; // экран ещё не создан — тихо ждём
+            target.gameObject.SetActive(!setting.Value);
         }
     }
 }
