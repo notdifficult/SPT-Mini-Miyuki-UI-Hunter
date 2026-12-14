@@ -20,13 +20,13 @@
 
 ---
 
-- v1.0.0 Add HIDE - FIKA downloading the profile.
+- This mod allows you to hide the menu buttons and the background at the bottom of the screen.
 - 
-- v1.0.1 This mod allows you to hide the menu buttons and the background at the bottom of the screen.
+- HIDE - FIKA downloading profile button and other.
 - 
-- v1.0.2 add Other Settings and Matchmaker settings (hide info and img)
+- HIDE - Other Settings and Matchmaker settings (hide info and img)
 - 
-- vX.X.X It adds numerous parameters for hiding different parts of the interface; see the “Functions List” tab for more details.
+- It adds numerous parameters for hiding different parts of the interface; see the “Functions List” tab for more details.
 -
 - As an added bonus, there’s a spam‑catching function that uses logs personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
 
@@ -61,13 +61,28 @@
         Hide Upper Part Alpha Label
         Hide Notifer
         -------------------------------------------
+        > QuickTab Settings
+        -------------------------------------------
+        Hide Quick Use Panel
+        Hide Quick Use Header
+        Hide Fast Access Slots
+        Hide Numerical Slots
+        -------------------------------------------
+        > Stash Settings
+        -------------------------------------------
+        Hide Stash Top Panel
+        Hide Stash Border
+        Hide Stash Filter Panel
+        Hide Stash Bottom Left Panel
+        Hide Stash Money Count
+        -------------------------------------------
         > Matchmaker settings
         -------------------------------------------
         Hide Location Description
         Hide Icons Panel
         Hide Main Caption
         Hide Sub Caption
-        Hide Location Template         (test)
+        Hide Location Template
         -------------------------------------------
         > Matchmaker Loading settings
         -------------------------------------------
