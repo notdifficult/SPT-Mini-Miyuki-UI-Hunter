@@ -20,12 +20,14 @@
 
 ---
 
-- This mod allows you to hide the menu buttons and the background at the bottom of the screen.
+- v1.0.0 Add HIDE - FIKA downloading the profile.
 - 
-- V1.0.2 add Other Settings and Matchmaker settings (hide info and img)
+- v1.0.1 This mod allows you to hide the menu buttons and the background at the bottom of the screen.
+- 
+- v1.0.2 add Other Settings and Matchmaker settings (hide info and img)
+- 
+- vX.X.X It adds numerous parameters for hiding different parts of the interface; see the “Functions List” tab for more details.
 -
-- This includes the button added by FIKA for downloading the profile.
-- 
 - As an added bonus, there’s a spam‑catching function that uses logs personally, it helps eliminate freezes while playing with friends — you can experiment by turning it on and off.
 
 ---
@@ -40,7 +42,7 @@
 
 ---
         -------------------------------------------
-        > Settings
+        > TaskBar Settings
         -------------------------------------------
         Hide Main Menu Button
         Hide Hideout Button
@@ -57,6 +59,7 @@
         Hide Bottom Panel Background
         Hide Toggle Game Mode Glow
         Hide Upper Part Alpha Label
+        Hide Notifer
         -------------------------------------------
         > Matchmaker settings
         -------------------------------------------
