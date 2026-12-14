@@ -17,6 +17,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
         private static new readonly ManualLogSource Logger = CreateLoggerSource(nameof(PatchHideMatchmakerElements));
         private static Transform _anchor;     
         private static readonly Dictionary<string, GameObject> _cache = new Dictionary<string, GameObject>();
+        private static float _nextTemplateCheck;
 
         protected override MethodBase GetTargetMethod()
         {
@@ -33,7 +34,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
                     return awake;
                 }
                 
-                var show = AccessTools.Method(type, "Show");                                           // Тип есть, но своего Awake нет — пробуем метод показа экрана
+                var show = AccessTools.Method(type, "Show");                                            // Тип есть, но своего Awake нет — пробуем метод показа экрана
                 if (show != null)
                 {
                     Logger.LogInfo($"Target found: {type.FullName}.Show (Awake отсутствует)");
@@ -119,9 +120,8 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
             if (found == null)
             {
                 Logger.LogWarning($"'{relPath}' not found");
-
-                // Диагностика: если не нашлась подпись — вывести всех детей CaptionsHolder
-                if (relPath.Contains("Caption"))
+                
+                if (relPath.Contains("Caption"))                                                                        // Диагностика: если не нашлась подпись — вывести всех детей CaptionsHolder
                 {
                     var holder = _anchor.Find("CaptionsHolder");
                     if (holder != null)
@@ -132,7 +132,7 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
             }
             return found.gameObject;
         }
-//====================================================================================================================//
+//====================================================================================================================// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST 
         private static GameObject FindLocationTemplate()
         {
             var container = FindUnderAnchor("Content/Map/Image/Paths Container");
@@ -140,13 +140,41 @@ namespace NoTDifficult.MiniMiyukiUIHunter.Patches
 
             if (container.transform.childCount <= 20)
             {
-                Logger.LogWarning($"Paths Container has only {container.transform.childCount} children, no child 20");
+                //Logger.LogWarning($"Paths Container has only {container.transform.childCount} children, no child 20");
                 return null;
             }
 
             var child = container.transform.GetChild(20);
-            Logger.LogInfo($"Paths Container child 20 = '{child.name}'");
+            //Logger.LogInfo($"Paths Container child 20 = '{child.name}'");
             return child.gameObject;
+        }
+        private static void ApplyTemplate()
+        {
+            var setting = Plugin.DisableLocationTemplate;
+            if (setting == null) return;
+
+            var container = FindUnderAnchorQuiet("Content/Map/Image/Paths Container");
+            if (container == null) return;
+
+            var t = container.transform;
+            if (t.childCount <= 20) return;                                                                             // пути ещё не наполнены — подождём следующий тик
+
+            t.GetChild(20).gameObject.SetActive(!setting.Value);
+        }
+        private static GameObject FindUnderAnchorQuiet(string relPath)
+        {
+            var found = _anchor.Find(relPath);
+            return found != null ? found.gameObject : null;
+        }
+        public static void Tick()
+        {
+            if (!Plugin.DisableLocationTemplate.Value) return;                                                          // галочка выключена — выходим сразу
+            if (Time.realtimeSinceStartup < _nextTemplateCheck) return;
+            _nextTemplateCheck = Time.realtimeSinceStartup + 0.3f;
+            
+            if (_anchor == null) return;                                                                             // Если якоря нет (не в меню / экран ещё не создан) — тихо ждём
+
+            ApplyTemplate();
         }
     }
 }
