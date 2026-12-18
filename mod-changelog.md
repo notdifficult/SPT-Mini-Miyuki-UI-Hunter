@@ -1,17 +1,51 @@
 [SPT 4.1.6] Plugin version `1.0.4` 
 
+---
 
-- I combined the patches into one for optimization.
+[Refactoring] Merging Taskbar patches
+- All 10 separate patches of the lower menu buttons (MainMenu, Hideout, Character,
+  Merchants, FleaMarket, EditBuild, Handbook, Chat, Settings, Background)
+  combined into one PatchUITaskBarHunter class.
+- Now on the MenuTaskBar.Awake uses one general patch instead of ten:
+  fewer Harmony operations at the start, uniform order of application,
+  one log source instead of ten.
+- Added a general search for FindTaskBarButton buttons — adding a new button
+  now there are 15 lines according to the template instead of a copy paste of the whole file.
 
-PatchDisableMainMenuButton   > PatchUITaskBarHunter
-PatchDisableHideoutButton    > PatchUITaskBarHunter
-PatchDisableCharacterButton  > PatchUITaskBarHunter
-PatchDisableFleaMarketButton > PatchUITaskBarHunter
-PatchDisableMerchantsButton  > PatchUITaskBarHunter
-PatchDisableEditBuildButton  > PatchUITaskBarHunter
-PatchDisableHandbookButton   > PatchUITaskBarHunter
-PatchDisableChatButton       > PatchUITaskBarHunter
-PatchDisableSettingsButton   > PatchUITaskBarHunter
+[Refactoring] Combining Fika Patches
+- DownloadProfile, GroupBorder, PveMainText, FikaDescription patches
+  combined into one PatchUIFikaHunter class.
+- Fixed copy paste in subscriptions: PveMainText and FikaDescription checkboxes
+  previously, we switched the patch borders of the group instead of our own patches.
+- Polling Tick() now waits for all three elements (Border, MainText, Description),
+  and not just Border — previously, the labels could remain uncovered at launch.,
+  if the Border was located before them.
+
+[Correction] Critical download error
+- NullReferenceException in LogSpamSuppressor.Enable() terminated Plugin.Awake,
+which is why all the patches lower down the chain were not installed, and the buttons were not
+hidden when loading the menu until the first checkmark switch.
+- Reason: the log source (_log) was not created, but was used without verification.
+- Now the logs of the silencer go through the common logger of the plugin, protection has been added
+  from repeated patching.
+
+[Stability] SafeEnable
+- The inclusion of each patch in Awake is wrapped in a try/catch: a single patch error
+  It no longer breaks the initialization of the others; the cause of the error is visible in the log.
+
+[Refactoring] Combining other UI patches into PatchUIOtherHunter
+- The DisableToggleGameModeGlow and DisableUpperPartAlphaLabel patches are combined into a single PatchUIOtherHunter class.
+- Now both elements are managed from a single ApplyNow(): less duplication of logic, one common object search, and a single source of logs.
+- For GlowBackground (the glow of the game mode button) and AlphaLabel (the label at the top of the panel), GameObject caching is used during the first search — repeated calls do not perform unnecessary Find operations.
+- A potential issue with frequent logging has been fixed: the “not found” warning is now displayed only at the time of the search (in Find methods), and not with every checkbox toggle.
+- Two separate patch files have been removed — the project structure has been simplified, and the risk of subscription desynchronization has been reduced.
+
+[Fix] Bug in toggling checkboxes in Stash Panel
+- Removed early exit from Tick based on checkbox state: previously, when the last checkbox was unchecked, the elements would not return, which made it seem like “what the previous checkbox hid” was being enabled. Now ApplyNow applies all settings instantly upon any change.
+- Added handling for DisableStashBottomLeftPanel: previously, this setting had no effect on the UI.
+- Caching of elements (TopPanel, Border, Filter Panel, BottomLeft, MoneyCount) with single warnings: Find is executed only on the first search, and “not found” messages are displayed once, rather than every 0.3 sec.
+- Naming style has been fixed: the private static field has been renamed in accordance with the naming rule (Warned instead of _warned).
+
 
 `I don’t plan to update the mod to 4.1.7 anytime soon.`
 
