@@ -1,3 +1,22 @@
+[SPT 4.1.6] Plugin version `1.0.4` 
+
+
+- I combined the patches into one for optimization.
+
+PatchDisableMainMenuButton   > PatchUITaskBarHunter
+PatchDisableHideoutButton    > PatchUITaskBarHunter
+PatchDisableCharacterButton  > PatchUITaskBarHunter
+PatchDisableFleaMarketButton > PatchUITaskBarHunter
+PatchDisableMerchantsButton  > PatchUITaskBarHunter
+PatchDisableEditBuildButton  > PatchUITaskBarHunter
+PatchDisableHandbookButton   > PatchUITaskBarHunter
+PatchDisableChatButton       > PatchUITaskBarHunter
+PatchDisableSettingsButton   > PatchUITaskBarHunter
+
+`I don’t plan to update the mod to 4.1.7 anytime soon.`
+
+---
+
 [SPT 4.1.6] Plugin version `1.0.3` 
 
 ---
